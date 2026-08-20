@@ -5,6 +5,14 @@ import { randomUUID } from 'crypto';
 
 const memoryTasks = [];
 
+export async function clearTasks() {
+  if (isDbConnected()) {
+    await Task.deleteMany({});
+  }
+  memoryTasks.length = 0;
+}
+
+
 const priorityWeightMap = {
   critical: 4,
   high: 3,
